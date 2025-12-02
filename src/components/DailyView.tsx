@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Calendar, FolderOpen, Settings, AlertCircle, Menu, X, ArrowLeft, HelpCircle, User, LogOut } from 'lucide-react';
+import { Calendar, FolderOpen, Settings, AlertCircle, Menu, X, ArrowLeft, HelpCircle, User, LogOut, Brain } from 'lucide-react';
 import { TaskList } from './TaskList';
 import { ManualCarryOver } from './ManualCarryOver';
 import { getTodayString } from '@/lib/utils';
@@ -19,6 +19,7 @@ interface DailyViewProps {
   onShowPreviousDays: () => void;
   onShowHelp: () => void;
   onShowAccount: () => void;
+  onShowInsights: () => void;
   onSignOut: () => void;
 }
 
@@ -33,6 +34,7 @@ export function DailyView({
   onShowPreviousDays,
   onShowHelp,
   onShowAccount,
+  onShowInsights,
   onSignOut
 }: DailyViewProps) {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
@@ -125,6 +127,17 @@ export function DailyView({
               >
                 <FolderOpen size={20} />
                 <span>Projects</span>
+              </button>
+
+              <button
+                onClick={() => {
+                  onShowInsights();
+                  setIsSidebarOpen(false);
+                }}
+                className="w-full flex items-center gap-3 p-3 text-left text-gray-700 hover:bg-gray-100 rounded-lg transition-colors"
+              >
+                <Brain size={20} />
+                <span>AI Insights</span>
               </button>
 
               <button

@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { ArrowLeft, Save, Archive, Calendar, Target } from 'lucide-react';
+import { ArrowLeft, Save, Archive, Calendar, Target, Brain } from 'lucide-react';
 import type { UserSettings } from '@/types';
 
 interface SettingsProps {
@@ -289,6 +289,103 @@ export function Settings({ settings, onSaveSettings, onBack, onShowPreviousDays,
           </div>
 
 
+
+          {/* AI Features */}
+          <div className="bg-white border border-gray-200 rounded-lg">
+            <div className="px-4 py-4 sm:px-6 sm:py-5 border-b border-gray-200">
+              <div className="flex items-center gap-3">
+                <Brain className="text-purple-600 flex-shrink-0" size={20} />
+                <h2 className="text-lg sm:text-xl font-semibold text-gray-900">AI Features</h2>
+              </div>
+            </div>
+
+            <div className="px-4 py-4 sm:px-6 sm:py-5 space-y-6">
+              {/* AI Insights Toggle */}
+              <div className="flex items-center justify-between">
+                <div>
+                  <label className="text-sm sm:text-base font-medium text-gray-700">
+                    AI Productivity Insights
+                  </label>
+                  <p className="text-xs sm:text-sm text-gray-600 mt-1">
+                    Get weekly/monthly productivity analysis and personalized recommendations
+                  </p>
+                </div>
+                <button
+                  onClick={() => updateSetting('ai_insights_enabled', !localSettings.ai_insights_enabled)}
+                  className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${
+                    localSettings.ai_insights_enabled ? 'bg-blue-600' : 'bg-gray-200'
+                  }`}
+                >
+                  <span
+                    className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${
+                      localSettings.ai_insights_enabled ? 'translate-x-6' : 'translate-x-1'
+                    }`}
+                  />
+                </button>
+              </div>
+
+              {/* AI Suggestions Toggle */}
+              <div className="flex items-center justify-between">
+                <div>
+                  <label className="text-sm sm:text-base font-medium text-gray-700">
+                    AI Task Suggestions
+                  </label>
+                  <p className="text-xs sm:text-sm text-gray-600 mt-1">
+                    Get real-time suggestions to improve your tasks as you type
+                  </p>
+                </div>
+                <button
+                  onClick={() => updateSetting('ai_suggestions_enabled', !localSettings.ai_suggestions_enabled)}
+                  className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${
+                    localSettings.ai_suggestions_enabled ? 'bg-blue-600' : 'bg-gray-200'
+                  }`}
+                >
+                  <span
+                    className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${
+                      localSettings.ai_suggestions_enabled ? 'translate-x-6' : 'translate-x-1'
+                    }`}
+                  />
+                </button>
+              </div>
+
+              {/* Analysis Frequency */}
+              <div>
+                <label className="block text-sm sm:text-base font-medium text-gray-700 mb-3">
+                  Analysis Frequency:
+                </label>
+                <div className="space-y-2">
+                  {[
+                    { value: 'weekly', label: 'Weekly Analysis', description: 'Analyze patterns every week for quick insights' },
+                    { value: 'monthly', label: 'Monthly Analysis', description: 'Deeper analysis with more comprehensive data' }
+                  ].map((option) => (
+                    <label key={option.value} className="flex items-start gap-3 p-3 sm:p-4 border border-gray-200 rounded-lg hover:bg-gray-50 cursor-pointer active:bg-gray-100 transition-colors">
+                      <input
+                        type="radio"
+                        name="ai_analysis_frequency"
+                        value={option.value}
+                        checked={localSettings.ai_analysis_frequency === option.value}
+                        onChange={(e) => updateSetting('ai_analysis_frequency', e.target.value as 'weekly' | 'monthly')}
+                        className="mt-1 w-4 h-4 text-blue-600 focus:ring-blue-500"
+                      />
+                      <div>
+                        <div className="font-medium text-gray-900 text-sm sm:text-base">{option.label}</div>
+                        <div className="text-xs sm:text-sm text-gray-600 mt-1">{option.description}</div>
+                      </div>
+                    </label>
+                  ))}
+                </div>
+              </div>
+
+              {/* Privacy Notice */}
+              <div className="p-3 sm:p-4 bg-blue-50 rounded-lg">
+                <h3 className="font-medium text-blue-900 mb-2 text-sm sm:text-base">Privacy Notice</h3>
+                <p className="text-xs sm:text-sm text-blue-800">
+                  Your task content may be processed by AI providers (OpenAI, Google) for analysis and suggestions,
+                  similar to ChatGPT and Gemini. This helps improve the quality of insights and recommendations you receive.
+                </p>
+              </div>
+            </div>
+          </div>
 
           {/* Data Management */}
           <div className="bg-white  border border-gray-200  rounded-lg">

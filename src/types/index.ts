@@ -15,6 +15,9 @@ export interface UserSettings {
   task_overload_threshold: number;
   project_auto_archive_days: number;
   project_archive_completed: boolean;
+  ai_insights_enabled: boolean;
+  ai_suggestions_enabled: boolean;
+  ai_analysis_frequency: 'weekly' | 'monthly';
 }
 
 export interface Task {
@@ -88,4 +91,86 @@ export interface TaskListProps {
   onDeleteTask?: (task: Task) => void;
   userSettings?: UserSettings;
   isMatrixMode?: boolean;
+}
+
+// AI Analytics Types
+export interface TaskAnalytics {
+  completionPatterns: {
+    weeklyProductivityRhythm: Record<string, number>; // Mon-Sun productivity scores
+    optimalWorkTimes: string[]; // Best times for task completion
+    weekOverWeekTrends: Record<string, number>; // Weekly trend analysis
+    monthlySeasonality?: Record<string, number>; // Monthly users only
+  };
+  carryOverPatterns: {
+    averageCarryOverCount: number;
+    tasksNeverCompleted: Task[];
+    carryOverTriggers: string[]; // Common reasons for carry-over
+    carryOverByCategory: Record<string, number>;
+  };
+  taskAbandonmentPatterns: {
+    abandonmentRate: number;
+    commonAbandonmentReasons: string[];
+    taskLengthVsAbandonmentRate: Record<string, number>;
+    timeToAbandonmentDays: number;
+  };
+  strugglingAreas: {
+    lowCompletionCategories: string[];
+    problematicTaskPatterns: string[];
+  };
+  successPatterns: {
+    highCompletionCategories: string[];
+    optimalTaskLength: number;
+    successfulTaskStructures: string[];
+    completionTimePatterns: Record<string, number>;
+  };
+  overallCompletionRate: number;
+  aiRecommendations: AIRecommendation[];
+}
+
+export interface TaskSuggestion {
+  originalContent: string;
+  suggestedContent: string;
+  improvements: string[];
+  confidence: number;
+  suggestionType: 'structure' | 'clarity' | 'actionability' | 'specificity';
+}
+
+export interface AIRecommendation {
+  id: string;
+  title: string;
+  description: string;
+  priority: 'high' | 'medium' | 'low';
+  category: 'productivity' | 'task_structure' | 'timing' | 'habits';
+}
+
+export interface AITaskAnalytics {
+  id: string;
+  user_id: string;
+  analysis_period: 'weekly' | 'monthly';
+  period_start: string;
+  period_end: string;
+  completion_patterns: any;
+  carry_over_patterns: any;
+  task_abandonment_patterns: any;
+  struggling_areas: any;
+  success_patterns: any;
+  ai_recommendations: any;
+  user_activity_days: number;
+  minimum_activity_met: boolean;
+  ai_model_used: string;
+  created_at: string;
+}
+
+export interface AISuggestion {
+  id: string;
+  user_id: string;
+  original_task_content: string;
+  suggested_content: string;
+  suggestion_type: string;
+  confidence_score: number;
+  shown_to_user: boolean;
+  user_accepted: boolean | null;
+  ai_model_used: string;
+  response_time_ms: number;
+  created_at: string;
 }

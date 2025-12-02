@@ -14,6 +14,7 @@ import { MultiTaskUndoNotification } from '@/components/MultiTaskUndoNotificatio
 import { Help } from '@/components/Help';
 import { PWAInstall } from '@/components/PWAInstall';
 import { MyAccount } from '@/components/MyAccount';
+import { AIInsights } from '@/components/AIInsights';
 import { useAuth } from '@/hooks/useAuth';
 import { DatabaseService } from '@/lib/database';
 import { getTodayString } from '@/lib/utils';
@@ -29,7 +30,10 @@ const defaultSettings: UserSettings = {
   smart_suggestions_enabled: true,
   task_overload_threshold: 15,
   project_auto_archive_days: 7,
-  project_archive_completed: true
+  project_archive_completed: true,
+  ai_insights_enabled: true,
+  ai_suggestions_enabled: true,
+  ai_analysis_frequency: 'weekly'
 };
 
 export default function Home() {
@@ -41,7 +45,7 @@ export default function Home() {
   const [currentProject, setCurrentProject] = useState<Project | null>(null);
   const [projectTasks, setProjectTasks] = useState<Task[]>([]);
   const [userSettings, setUserSettings] = useState<UserSettings>(defaultSettings);
-  const [currentView, setCurrentView] = useState<'daily' | 'projects' | 'project' | 'settings' | 'previous' | 'archived' | 'help' | 'account'>('daily');
+  const [currentView, setCurrentView] = useState<'daily' | 'projects' | 'project' | 'settings' | 'previous' | 'archived' | 'help' | 'account' | 'insights'>('daily');
   // const [appLoading, setAppLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -392,6 +396,10 @@ export default function Home() {
 
   const handleShowAccount = () => {
     setCurrentView('account');
+  };
+
+  const handleShowInsights = () => {
+    setCurrentView('insights');
   };
 
   const handleSignOut = () => {
@@ -826,6 +834,7 @@ export default function Home() {
             onShowPreviousDays={handleShowPreviousDays}
             onShowHelp={handleShowHelp}
             onShowAccount={handleShowAccount}
+            onShowInsights={handleShowInsights}
             onSignOut={handleSignOut}
           />
         )}
@@ -885,9 +894,16 @@ export default function Home() {
       )}
 
       {currentView === 'account' && user && (
-        <MyAccount 
-          user={user} 
-          onBack={() => setCurrentView('daily')} 
+        <MyAccount
+          user={user}
+          onBack={() => setCurrentView('daily')}
+        />
+      )}
+
+      {currentView === 'insights' && user && (
+        <AIInsights
+          userId={user.id}
+          onBack={() => setCurrentView('daily')}
         />
       )}
 

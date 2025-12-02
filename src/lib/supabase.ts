@@ -65,8 +65,22 @@ export const updateUserSettings = async (userId: string, settings: UserSettings)
     .eq('id', userId)
     .select()
     .single();
-  
+
   if (error) throw error;
   return data;
+};
+
+// Helper function to get auth headers for API calls
+export const getAuthHeaders = async () => {
+  const { data: { session }, error } = await supabase.auth.getSession();
+
+  if (error || !session?.access_token) {
+    throw new Error('No valid session found');
+  }
+
+  return {
+    'Content-Type': 'application/json',
+    'Authorization': `Bearer ${session.access_token}`
+  };
 };
 

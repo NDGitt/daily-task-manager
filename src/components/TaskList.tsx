@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { DragDropContext, Droppable, Draggable, DropResult } from '@hello-pangea/dnd';
 import { Plus } from 'lucide-react';
 import { TaskItem } from './TaskItem';
+import { SmartTaskInput } from './SmartTaskInput';
 import { cn, reorderTasks, getTodayString } from '@/lib/utils';
 import type { Task, TaskListProps } from '@/types';
 
@@ -104,14 +105,6 @@ export function TaskList({
     onTasksChange(reorderedTasks);
   };
 
-  const handleKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === 'Enter') {
-      handleAddTask();
-    } else if (e.key === 'Escape') {
-      setIsAddingTask(false);
-      setNewTaskContent('');
-    }
-  };
 
   return (
     <div className="space-y-4">
@@ -164,40 +157,20 @@ export function TaskList({
         </Droppable>
       </DragDropContext>
 
-      {/* Add Task Input */}
+      {/* Smart Task Input */}
       {isAddingTask ? (
         <div className="py-2 px-1">
-          <input
+          <SmartTaskInput
             value={newTaskContent}
-            onChange={(e) => setNewTaskContent(e.target.value)}
-            onKeyDown={handleKeyDown}
-            onBlur={() => {
-              if (!newTaskContent.trim()) {
-                setIsAddingTask(false);
-              }
+            onChange={setNewTaskContent}
+            onSubmit={handleAddTask}
+            onCancel={() => {
+              setIsAddingTask(false);
+              setNewTaskContent('');
             }}
             placeholder="What needs to be done?"
-            className="w-full px-1 py-0.5 text-gray-900 placeholder-gray-400 bg-transparent border-b border-gray-300 focus:outline-none focus:border-blue-500"
-            autoFocus
+            userSettings={userSettings}
           />
-          <div className="flex gap-3 mt-2 text-sm">
-            <button
-              onClick={handleAddTask}
-              disabled={!newTaskContent.trim()}
-              className="text-blue-600 hover:text-blue-700 disabled:opacity-50 disabled:cursor-not-allowed"
-            >
-              Add
-            </button>
-            <button
-              onClick={() => {
-                setIsAddingTask(false);
-                setNewTaskContent('');
-              }}
-              className="text-gray-500 hover:text-gray-700"
-            >
-              Cancel
-            </button>
-          </div>
         </div>
       ) : (
         <button
